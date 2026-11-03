@@ -55,58 +55,121 @@ void dumpana() {
 	}
 }
 
-/* Redraws the artwork in the top right corner. XeLL's boot text is longer
-   than the screen, so anything printed once scrolls away; this puts it back.
-   Each piece also clears a band above itself, because a scroll leaves the old
-   copy there. Skipped on narrow modes (480p) so it can never cover the fuses
-   or keys. */
+/* LoungeDeluxe artwork, pinned to the top right of the screen.
+   XeLL's boot text is longer than the screen, so anything printed once
+   scrolls away; this redraws the artwork whenever a scroll has moved it.
+   It writes straight to the framebuffer the same way libxenon's console
+   draws text, since this libxenon has no public pixel function.
+   Each piece clears a band above itself, because a scroll leaves the old copy
+   there. Skipped on narrow modes (480p) so it can never cover the fuses or
+   keys. */
+#include <ppc/cache.h>
+
 #define PINNED_CLEAR 32
 #define PINNED_GAP 6
-static int pinned_logo_last_y = -1;
+
+struct pinned_ati_info {
+	uint32_t unknown1[4];
+	uint32_t base;
+	uint32_t unknown2[8];
+	uint32_t width;
+	uint32_t height;
+} __attribute__ ((__packed__));
+
+static uint32_t *pin_fb;
+static int pin_fb_w, pin_fb_h, pin_ox, pin_oy, pin_vis_w, pin_vis_h;
+static int pin_logo_left = -1, pin_logo_top;
+
+static void pinned_setup(void)
+{
+#ifndef PIN_TEST
+	struct pinned_ati_info *ai = (struct pinned_ati_info *)0xec806100ULL;
+	pin_fb = (uint32_t *)(long)(ai->base | 0x80000000);
+	pin_fb_w = ((ai->width + 31) >> 5) << 5;
+	pin_fb_h = ((ai->height + 31) >> 5) << 5;
+	pin_ox = pin_oy = 0;
+	if (xenos_is_overscan()) {
+		pin_ox = ai->width / 28;
+		pin_oy = ai->height / 28;
+	}
+	pin_vis_w = ai->width - pin_ox * 2;
+	pin_vis_h = ai->height - pin_oy * 2;
+#endif
+}
+
+/* same tiled layout libxenon's console uses */
+static inline uint32_t *pinned_px(int x, int y)
+{
+	return pin_fb + ((((y >> 5) * 32 * pin_fb_w + ((x >> 5) << 10)
+		+ (x & 3) + ((y & 1) << 2) + (((x & 31) >> 2) << 3) + (((y & 31) >> 1) << 6)) ^ ((y & 8) << 2)));
+}
 
 static void blit_pinned(int left, int top, const unsigned char *bits, int w, int h, int stride)
 {
-	unsigned int bg = console_color[0], fg = console_color[1];
+	uint32_t bg = console_color[0], fg = console_color[1];
 	int x, y;
 
 	for (y = -PINNED_CLEAR; y < h; y++) {
 		const unsigned char *row = bits + y * stride;
-		if (top + y < 0)
+		int py = pin_oy + top + y;
+		if (top + y < 0 || py >= pin_fb_h)
 			continue;
 		for (x = 0; x < w; x++) {
 			int on = y >= 0 && ((row[x >> 3] >> (7 - (x & 7))) & 1);
-			unsigned int c = on ? fg : bg;
-			console_pset(left + x, top + y, (c >> 8) & 0xff, (c >> 16) & 0xff, (c >> 24) & 0xff);
+			*pinned_px(pin_ox + left + x, py) = on ? fg : bg;
 		}
 	}
 }
 
 static void draw_pinned_logo(void)
 {
-	unsigned int width, height;
-	int cursor_x = console_get_cursor_x();
-	int cursor_y = console_get_cursor_y();
-	int logo_left, title_top;
+	unsigned int cols, rows;
+	int title_top;
 
-	console_get_dimensions(&width, &height);
-	pinned_logo_last_y = cursor_y;
-	if (width < 100 || (int)height * 16 < PINNED_LOGO_H + PINNED_CLEAR + 32)
+	pinned_setup();
+	console_get_dimensions(&cols, &rows);
+	pin_logo_left = -1;
+	if (!pin_fb || cols < 100 || pin_vis_h < PINNED_LOGO_H + PINNED_CLEAR + 32)
 		return;
 
-	logo_left = (int)width * 8 - PINNED_LOGO_W - 8;
+	pin_logo_left = pin_vis_w - PINNED_LOGO_W - 8;
+	pin_logo_top = PINNED_CLEAR;
 	title_top = PINNED_CLEAR + PINNED_LOGO_H + PINNED_GAP;
 
 	/* title first: its cleared band overlaps the bottom of the drawing,
 	   which is then painted over it */
-	if ((int)height * 16 >= title_top + PINNED_TITLE_H + 32)
-		blit_pinned(logo_left + (PINNED_LOGO_W - PINNED_TITLE_W) / 2, title_top,
+	if (pin_vis_h >= title_top + PINNED_TITLE_H + 32)
+		blit_pinned(pin_logo_left + (PINNED_LOGO_W - PINNED_TITLE_W) / 2, title_top,
 			pinned_title, PINNED_TITLE_W, PINNED_TITLE_H, PINNED_TITLE_STRIDE);
-	blit_pinned(logo_left, PINNED_CLEAR, pinned_logo, PINNED_LOGO_W, PINNED_LOGO_H, PINNED_LOGO_STRIDE);
+	blit_pinned(pin_logo_left, pin_logo_top, pinned_logo, PINNED_LOGO_W, PINNED_LOGO_H, PINNED_LOGO_STRIDE);
 
-	/* console_putch flushes the framebuffer to the screen */
-	console_set_cursor(width - 2, 0);
-	console_putch(' ');
-	console_set_cursor(cursor_x, cursor_y);
+	memdcbst(pin_fb, pin_fb_w * pin_fb_h * 4);
+}
+
+/* true once a scroll has moved the drawing: compares a few rows with what was drawn */
+static int pinned_logo_moved(void)
+{
+	static const int check_rows[] = { 40, 120, 200, 280 };
+	uint32_t fg = console_color[1];
+	unsigned int i;
+	int x;
+
+	if (pin_logo_left < 0)
+		return 0;
+	for (i = 0; i < sizeof(check_rows) / sizeof(check_rows[0]); i++) {
+		int y = check_rows[i];
+		const unsigned char *row;
+		if (y >= PINNED_LOGO_H)
+			continue;
+		row = pinned_logo + y * PINNED_LOGO_STRIDE;
+		for (x = 0; x < PINNED_LOGO_W; x++) {
+			int on = (row[x >> 3] >> (7 - (x & 7))) & 1;
+			int lit = *pinned_px(pin_ox + pin_logo_left + x, pin_oy + pin_logo_top + y) == fg;
+			if (on != lit)
+				return 1;
+		}
+	}
+	return 0;
 }
 
 char FUSES[350]; /* this string stores the ascii dump of the fuses */
@@ -270,7 +333,7 @@ int main(){
 	printf("\n * Looking for files on TFTP...\n\n");
 	draw_pinned_logo();
 	for(;;){
-		if (console_get_cursor_y() != pinned_logo_last_y)
+		if (pinned_logo_moved())
 			draw_pinned_logo();
 		tftp_loop(boot_server_name()); //less likely to find something...
 		tftp_loop(fallback_address);
