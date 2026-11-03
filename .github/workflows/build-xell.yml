@@ -1,0 +1,43 @@
+name: Build LoungeDeluxe XeLL
+
+on:
+  push:
+    branches: [xell-loungedeluxe]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ghcr.io/barrenechea/libxenon:latest
+    steps:
+      - name: Get the overlay files
+        uses: actions/checkout@v4
+        with:
+          path: overlay-repo
+
+      - name: Get XeLL Reloaded (same source the XeLL Theme Customizer builds)
+        uses: actions/checkout@v4
+        with:
+          repository: barrenechea/xell-reloaded
+          fetch-depth: 0
+          path: xell
+
+      - name: Apply LoungeDeluxe changes
+        run: cp -v overlay-repo/overlay/source/lv2/main.c overlay-repo/overlay/source/lv2/asciiart.h xell/source/lv2/
+
+      - name: Build
+        working-directory: xell
+        run: |
+          export DEVKITXENON=/usr/local/xenon
+          export PATH=$PATH:/usr/local/xenon/bin:/usr/local/xenon/usr/bin
+          git config --global --add safe.directory "$(pwd)"
+          make dist
+          mkdir -p ../out
+          tar -xzf XeLL_Reloaded-2stages-*.tar.gz -C ../out
+          ls -la ../out
+
+      - name: Upload XeLL files
+        uses: actions/upload-artifact@v4
+        with:
+          name: loungedeluxe-xell
+          path: out/
