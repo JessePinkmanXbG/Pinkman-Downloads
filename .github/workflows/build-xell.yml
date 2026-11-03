@@ -5,6 +5,9 @@ on:
     branches: [xell-loungedeluxe]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -41,3 +44,12 @@ jobs:
         with:
           name: loungedeluxe-xell
           path: out/
+
+      - name: Save XeLL files to the xell-build-output branch
+        working-directory: out
+        run: |
+          git init -q
+          git checkout -q -b xell-build-output
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -q -m "XeLL build from ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" xell-build-output
