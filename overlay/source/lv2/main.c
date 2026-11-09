@@ -76,6 +76,8 @@ struct pinned_ati_info {
 	uint32_t height;
 } __attribute__ ((__packed__));
 
+/* Weezing is drawn in purple (0xAARRGGBB); the title outline uses the console text colour */
+#define PINNED_LOGO_COLOR 0xff9b59e8
 static uint32_t *pin_fb;
 static int pin_fb_w, pin_fb_h, pin_ox, pin_oy, pin_vis_w, pin_vis_h;
 static int pin_logo_left = -1, pin_logo_top;
@@ -104,9 +106,9 @@ static inline uint32_t *pinned_px(int x, int y)
 		+ (x & 3) + ((y & 1) << 2) + (((x & 31) >> 2) << 3) + (((y & 31) >> 1) << 6)) ^ ((y & 8) << 2)));
 }
 
-static void blit_pinned(int left, int top, const unsigned char *bits, int w, int h, int stride)
+static void blit_pinned(int left, int top, const unsigned char *bits, int w, int h, int stride, uint32_t fg)
 {
-	uint32_t bg = console_color[0], fg = console_color[1];
+	uint32_t bg = console_color[0];
 	int x, y;
 
 	for (y = -PINNED_CLEAR; y < h; y++) {
@@ -140,8 +142,8 @@ static void draw_pinned_logo(void)
 	   which is then painted over it */
 	if (pin_vis_h >= title_top + PINNED_TITLE_H + 32)
 		blit_pinned(pin_logo_left + (PINNED_LOGO_W - PINNED_TITLE_W) / 2, title_top,
-			pinned_title, PINNED_TITLE_W, PINNED_TITLE_H, PINNED_TITLE_STRIDE);
-	blit_pinned(pin_logo_left, pin_logo_top, pinned_logo, PINNED_LOGO_W, PINNED_LOGO_H, PINNED_LOGO_STRIDE);
+			pinned_title, PINNED_TITLE_W, PINNED_TITLE_H, PINNED_TITLE_STRIDE, console_color[1]);
+	blit_pinned(pin_logo_left, pin_logo_top, pinned_logo, PINNED_LOGO_W, PINNED_LOGO_H, PINNED_LOGO_STRIDE, PINNED_LOGO_COLOR);
 
 	memdcbst(pin_fb, pin_fb_w * pin_fb_h * 4);
 }
@@ -150,7 +152,7 @@ static void draw_pinned_logo(void)
 static int pinned_logo_moved(void)
 {
 	static const int check_rows[] = { 40, 120, 200, 280 };
-	uint32_t fg = console_color[1];
+	uint32_t fg = PINNED_LOGO_COLOR;
 	unsigned int i;
 	int x;
 
