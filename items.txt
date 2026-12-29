@@ -74,3 +74,8 @@ version = 2026.07.16
 author = Kitty
 install = Hdd1:\Apps\Kittys Stress Suite
 description = CPU and GPU stress test
+
+[xbGuard]
+version = 2026.06.08
+author = xbGuard
+description = Stealth service, xbguard.live. Add it in DashLaunch
