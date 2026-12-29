@@ -1,0 +1,16 @@
+# Extra details for the Downloads list. Everything here is optional: a zip with no entry is listed too, named after its file.
+#
+# [Name]          the name as it shows in the list, or the file name
+# name            show a different name
+# version         otherwise the number at the end of the file name, or the date you uploaded it
+# author          who made it
+# description     one line, shown under the list
+# install         folder on the console, otherwise Hdd1:\<folder it is in>\<name>
+# hide = yes      keep the file here but do not list it
+#
+# Example (remove the # signs to use it):
+#
+# [BlueDream]
+# author      = JessePinkmanXeX
+# description = World at War mod menu
+# install     = Hdd1:\Plugins\BlueDream

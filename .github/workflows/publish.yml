@@ -1,0 +1,32 @@
+# Checks everything in files/ and in your Releases, writes the catalog and puts the result on the "live" branch. Runs by itself on every change.
+name: Publish downloads
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published, edited, deleted]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Get the files
+        run: |
+          for n in 1 2 3 4 5; do
+            rm -rf repo
+            git clone --quiet --filter=blob:none --single-branch --branch main "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" repo && exit 0
+            sleep $((n * 10))
+          done
+          exit 1
+      - name: Check, build the catalog and publish
+        working-directory: repo
+        run: python3 tools/publish.py
