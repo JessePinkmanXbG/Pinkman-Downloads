@@ -56,7 +56,7 @@ description = Use other USB controllers. Add it in DashLaunch
 
 [JRPC2]
 version = 2014.05.23
-description = PC tool link, needs xbdm. Add it in DashLaunch
+description = PC tool link, needs OpenXBDM. Add it in DashLaunch
 
 [Freestyle Dash 3]
 version = 3.0.775
@@ -79,3 +79,7 @@ description = CPU and GPU stress test
 version = 2026.06.08
 author = xbGuard
 description = Stealth service, xbguard.live. Add it in DashLaunch
+
+[OpenXBDM]
+author = Nathan LeRoux and Rovyn
+description = Free xbdm.xex replacement. Add it in DashLaunch
