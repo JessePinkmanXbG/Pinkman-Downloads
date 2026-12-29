@@ -7,10 +7,70 @@
 # description     one line, shown under the list
 # install         folder on the console, otherwise Hdd1:\<folder it is in>\<name>
 # hide = yes      keep the file here but do not list it
-#
-# Example (remove the # signs to use it):
-#
-# [BlueDream]
-# author      = JessePinkmanXeX
-# description = World at War mod menu
-# install     = Hdd1:\Plugins\BlueDream
+
+[Aurora]
+version = 2021.11.10
+author = Team Phoenix
+description = Dashboard
+
+[DashLaunch]
+version = 2019.11.12
+author = cOz
+description = Sets the boot dashboard and plugins
+
+[Parental Control Remover]
+version = 2026.02.24
+description = Clears a forgotten parental code
+
+[PinkmanOGX360 Beta]
+version = 2026.12.22
+author = JessePinkmanXEX
+description = OG Xbox launcher, add your own XeFu pack
+
+[Simple 360 NAND Flasher]
+version = 2014.03.03
+author = Swizzy
+description = NAND backup and flash, back up first
+
+[SonusGUI]
+author = Byrom90
+description = Slim boot sounds
+
+[Spelunkr360]
+version = 2026.12.23
+author = JessePinkmanXEX
+description = Retro cable guide
+
+[XBounce]
+description = Bouncing logo and MP3 player
+
+[XeXMenu]
+author = Team XeDev
+description = File manager, shows on the dashboard
+install = Hdd1:\Content\0000000000000000\C0DE9999\00080000
+
+[HID Driver]
+version = 2026.04.05
+author = EinTim23
+description = Use other USB controllers. Add it in DashLaunch
+
+[JRPC2]
+version = 2014.05.23
+description = PC tool link, needs xbdm. Add it in DashLaunch
+
+[Freestyle Dash 3]
+version = 3.0.775
+author = Team FSD
+description = Dashboard
+
+[HDD Compatibility Fixer]
+version = 1.0
+author = Team XeDev
+description = WIPES the drive's OG Xbox partition and remakes it
+
+[Kittys Stress Suite]
+name = Kitty's Stress Suite
+version = 2026.07.16
+author = Kitty
+install = Hdd1:\Apps\Kittys Stress Suite
+description = CPU and GPU stress test

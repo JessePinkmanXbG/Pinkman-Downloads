@@ -17,7 +17,7 @@ ARCHIVES = (".zip", ".rar", ".7z")
 JUNK = re.compile(r"(^|/)(__MACOSX|\.git|\.svn|\.DS_Store|Thumbs\.db|desktop\.ini|\._[^/]*)(/|$)", re.I)
 # things that belong to one console or person and must never go public, and disc images
 PRIVATE = re.compile(r"(^|/)(kv(_dec|_enc)?\.bin|key_?vault[^/]*|cpu_?key[^/]*|[^/]*fuse_?sets?[^/]*|fuses?\.txt|secdata\.bin|"
-                     r"(flash|nand)_?(dmp|dump)[^/]*|nand[^/]*\.bin|id_rsa[^/]*|[^/]*\.(pem|ppk|kdbx))$", re.I)
+                     r"(flash|nand)_?(dmp|dump)[^/]*|nand[^/]*\.bin|id_rsa[^/]*|[^/]*\.(ppk|kdbx))$", re.I)
 DISC = re.compile(r"\.(iso|xiso|cso|gcm|wbfs|god)$", re.I)
 SINGULAR = {"apps": "app", "plugins": "plugin", "tools": "tool", "homebrew": "game", "games": "game", "emulators": "app", "dashboards": "app"}
 
@@ -115,6 +115,7 @@ def check(files, dest):
     seen = {}
     for n, p in sorted(files.items()):
         if PRIVATE.search(n): raise Problem(f"'{n}' looks like private console data (keyvault, CPU key or NAND). Take it out")
+        if n.lower().endswith((".pem", ".key")) and b"PRIVATE KEY" in open(p, "rb").read(): raise Problem(f"'{n}' holds a private key. Take it out")
         if DISC.search(n): raise Problem(f"'{n}' is a disc image")
         if n.lower() in seen: raise Problem(f"'{n}' is in it twice, once as '{seen[n.lower()]}'")
         seen[n.lower()] = n
@@ -155,9 +156,24 @@ def gather(test, tmp):
                 if not kind.startswith(("_", ".")): out.append(("Apps", kind, kd))
                 continue
             out += [(kind, n, os.path.join(kd, n)) for n in sorted(os.listdir(kd)) if not n.startswith(("_", ".")) and n.lower() != "readme.md"]
-    res = []
+    # GitHub takes at most 100 MB per file: "Name 1.0.zip.001", ".002" ... are put back together
+    whole, parts = [], {}
     for kind, n, p in out:
-        d = run("git", "log", "-1", "--format=%cs", "--", p, check=False).stdout.strip() or datetime.date.today().isoformat()
+        m = re.match(r"(.+)\.(\d{3})$", n)
+        if m and os.path.isfile(p): parts.setdefault((kind, m.group(1)), []).append((int(m.group(2)), p))
+        else: whole.append((kind, n, p, p))
+    for (kind, n), l in parts.items():
+        l.sort()
+        j = os.path.join(tempfile.mkdtemp(dir=tmp), n)
+        if [i for i, _ in l] == list(range(1, len(l) + 1)):
+            with open(j, "wb") as o:
+                for _, p in l:
+                    with open(p, "rb") as a: shutil.copyfileobj(a, o, 1 << 20)
+        else: open(j, "wb").close()                                   # a part is missing: reported as a damaged zip
+        whole.append((kind, n, j, l[0][1]))
+    res = []
+    for kind, n, p, src in whole:
+        d = run("git", "log", "-1", "--format=%cs", "--", src, check=False).stdout.strip() or datetime.date.today().isoformat()
         res.append((kind, n, p, d))
     if not test:
         for rel in retry(releases, "reading the releases"):

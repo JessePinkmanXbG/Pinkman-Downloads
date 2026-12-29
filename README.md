@@ -21,3 +21,9 @@ Open the Actions tab and click the newest run. It lists every item and says what
 Files that look like keyvaults, CPU keys, NAND dumps or disc images are refused.
 
 That check keeps them off the blade, but anything you upload here is still public on GitHub. If one is refused, delete it from the repo too, and treat any key in it as leaked.
+
+## Credits
+Everything belongs to its author; the names are in `items.txt`. Made one of these and want it changed or removed? Open an issue.
+Source code: [hiddriver360](https://github.com/EinTim23/hiddriver360) (GPL v3), [SonusGUI](https://github.com/Byrom90/SonusGUI).
+
+Files over 100 MB are split into `.zip.001`, `.zip.002` and so on (60 MB each). They are joined again when published.
