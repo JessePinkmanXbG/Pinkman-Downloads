@@ -1,6 +1,6 @@
 # Pinkman Downloads
 
-The files behind the Downloads blade in PinkmanLauncher. Only free releases that may be shared.
+The files behind the Downloader blade in PinkmanLauncher. Only free releases that may be shared.
 
 ## Add something
 Put a zip in the right folder under `files` (Apps, Plugins, Tools, Homebrew, Emulators). That is all: a minute or two later it is on the blade.

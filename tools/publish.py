@@ -222,20 +222,20 @@ def build(out, test, tmp):
             desc = clean(o.get("description", ""))
             if o.get("author"): desc = (desc + "  " if desc else "") + "by " + clean(o["author"])
             typ = clean(o.get("type") or SINGULAR.get(kind.lower(), "app")).lower()
-            rows.append((kind.lower(), name.lower(), f"{typ} | {name} | {ver} | {human(size)} | {dest} | {url} | {desc} | {size} | {crc:08x}"))
+            rows.append((typ != "plugin", kind.lower(), name.lower(), f"{typ} | {name} | {ver} | {human(size)} | {dest} | {url} | {desc} | {size} | {crc:08x}"))
             used[name.lower()] = fname
             good.append(f"{name} {ver}  ({human(size)}, {len(files)} files, to {dest})")
         except Problem as e:
             bad.append(f"{kind}/{fname}: {e}")
     unused = [k for k, v in items.items() if not v["_used"]]
-    rows.sort()
+    rows.sort()                                                      # plugins first, then the rest by folder and name
     with open(out + "/catalog.txt", "w", newline="\n") as f:
         f.write("# PinkmanLauncher downloads, written by tools/publish.py. Do not edit: change files/ or items.txt instead.\n")
-        f.writelines(r[2] + "\n" for r in rows)
+        f.writelines(r[3] + "\n" for r in rows)
     return good, bad, unused
 
 def report(good, bad, unused):
-    t = f"## {len(good)} items on the Downloads blade\n" + "".join(f"- {g}\n" for g in good)
+    t = f"## {len(good)} items on the Downloader blade\n" + "".join(f"- {g}\n" for g in good)
     if bad: t += "\n## Left out, needs fixing\n" + "".join(f"- **{b}**\n" for b in bad)
     if unused: t += "\n## Entries in items.txt with no matching file\n" + "".join(f"- {u}\n" for u in unused)
     print(t)
@@ -263,7 +263,7 @@ def publish(out, tmp):
     if bigs or any(u.startswith("release/" + BIG_RELEASE) for u in urls(old)):
         r = run("gh", "release", "view", BIG_RELEASE, "-R", repo, "--json", "assets", check=False)
         if r.returncode:
-            retry(lambda: run("gh", "release", "create", BIG_RELEASE, "-R", repo, "--latest=false", "-t", "Files for the Downloads blade",
+            retry(lambda: run("gh", "release", "create", BIG_RELEASE, "-R", repo, "--latest=false", "-t", "Files for the Downloader blade",
                               "-n", "Made by the publish action. Do not change anything here."), "making the release for big files")
             there = {}
         else: there = {a["name"]: a["size"] for a in json.loads(r.stdout)["assets"]}
