@@ -30,7 +30,7 @@ description = OG Xbox launcher, add your own XeFu pack
 [Simple 360 NAND Flasher]
 version = 2014.03.03
 author = Swizzy
-description = NAND backup and flash, back up first
+description = NAND flasher. RGH and JTAG ONLY: writing NAND bricks BadUpdate consoles
 
 [SonusGUI]
 author = Byrom90
@@ -83,3 +83,19 @@ description = Stealth service, xbguard.live. Add it in DashLaunch
 [OpenXBDM]
 author = Nathan LeRoux and Rovyn
 description = Free xbdm.xex replacement. Add it in DashLaunch
+
+[UsbdSecPatch]
+author = InvoxiPlayGames
+description = Third-party and custom controllers. Add it in DashLaunch
+
+[CoronaKeysFix]
+author = InvoxiPlayGames
+description = Rock Band and Dance Central fix for Corona. Dash 17559 only
+
+[RB3Enhanced]
+author = RBEnhanced
+description = Rock Band 3 mod: custom songs, up to 8000 in the list
+
+[RPC360]
+author = Yeethan69
+description = Discord presence, needs config.json. May crash
