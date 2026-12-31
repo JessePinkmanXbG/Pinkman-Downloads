@@ -5,7 +5,7 @@
 # version         otherwise the number at the end of the file name, or the date you uploaded it
 # author          who made it
 # description     one line, shown under the list
-# install         folder on the console, otherwise Hdd1:\<folder it is in>\<name>
+# install         folder on the console (Hdd1: alone = the root of the drive), otherwise Hdd1:\<folder it is in>\<name>
 # hide = yes      keep the file here but do not list it
 
 [Aurora]
@@ -85,16 +85,20 @@ author = Nathan LeRoux and Rovyn
 description = Free xbdm.xex replacement. Add it in DashLaunch
 
 [UsbdSecPatch]
+version = 2023.10.28
 author = InvoxiPlayGames
 description = Third-party and custom controllers. Add it in DashLaunch
 
 [CoronaKeysFix]
+version = 2023.10.06
 author = InvoxiPlayGames
 description = Rock Band and Dance Central fix for Corona. Dash 17559 only
 
 [RB3Enhanced]
+version = 0.7
+install = Hdd1:
 author = RBEnhanced
-description = Rock Band 3 mod: custom songs, up to 8000 in the list
+description = Rock Band 3 mod. RGH and JTAG only. Add RB3ELoader in DashLaunch
 
 [RPC360]
 author = Yeethan69

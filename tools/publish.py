@@ -205,7 +205,7 @@ def build(out, test, tmp):
             if not name or "=" in name: raise Problem("it needs a proper name")
             folder = re.sub(r'[<>=?:;"*+,/\\|]', "", name)[:42].strip(" .")
             dest = clean(o.get("install") or f"Hdd1:\\{kind}\\{folder}").replace("/", "\\").rstrip("\\")
-            if not re.match(r"^(Hdd1|Usb[0-2]):\\[^:]+$", dest) or ".." in dest: raise Problem(f"install folder '{dest}' must look like Hdd1:\\Apps\\Name")
+            if not re.match(r"^(Hdd1|Usb[0-2]):(\\[^:]+)?$", dest) or ".." in dest: raise Problem(f"install folder '{dest}' must look like Hdd1:\\Apps\\Name, or Hdd1: for the root of the drive")
             if any(len(p) > 42 for p in dest.split("\\")): raise Problem("a folder in the install path is over 42 characters")
             if name.lower() in used: raise Problem(f"there is already an item called '{name}' ({used[name.lower()]})")
             files = strip_top(unpack(path, tmp))
