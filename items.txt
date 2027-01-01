@@ -57,7 +57,7 @@ description = Use other USB controllers. Add it in DashLaunch
 [JRPC2]
 version = 2014.05.23
 author = Xx jAmes t xX
-description = PC tool link, needs OpenXBDM. Add it in DashLaunch
+description = PC tool link, needs xbdm. Add it in DashLaunch
 
 [Freestyle Dash 3]
 version = 3.0.775
@@ -81,9 +81,9 @@ version = 2026.06.08
 author = xbGuard
 description = Stealth service, xbguard.live. Add it in DashLaunch
 
-[OpenXBDM]
+[xbdm]
 author = Nathan LeRoux and Rovyn
-description = Free xbdm.xex replacement. Add it in DashLaunch
+description = Lets PC tools connect to the console. Add it in DashLaunch
 
 [UsbdSecPatch]
 version = 2023.10.28
@@ -108,4 +108,4 @@ description = Discord presence, needs config.json. May crash
 [XDRPC]
 version = 2015.12.10
 author = Xx jAmes t xX
-description = JRPC2 built in, use only one. Needs OpenXBDM first
+description = JRPC2 built in, use only one. Needs xbdm first

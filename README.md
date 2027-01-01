@@ -24,6 +24,6 @@ That check keeps them off the blade, but anything you upload here is still publi
 
 ## Credits
 Everything belongs to its author; the names are in `items.txt`. Made one of these and want it changed or removed? Open an issue.
-Source code: [hiddriver360](https://github.com/EinTim23/hiddriver360) (GPL v3), [SonusGUI](https://github.com/Byrom90/SonusGUI), [OpenXBDM](https://github.com/rovyn-win/XBDM) (MIT).
+Source code: [hiddriver360](https://github.com/EinTim23/hiddriver360) (GPL v3), [SonusGUI](https://github.com/Byrom90/SonusGUI), [xbdm](https://github.com/rovyn-win/XBDM) (MIT).
 
 Files over 100 MB are split into `.zip.001`, `.zip.002` and so on (60 MB each). They are joined again when published.
