@@ -23,7 +23,7 @@ version = 2026.02.24
 description = Clears a forgotten parental code
 
 [PinkmanOGX360 Beta]
-version = 2026.12.22
+version = 2026.12.31
 author = JessePinkmanXEX
 description = OG Xbox launcher, add your own XeFu pack
 
@@ -37,7 +37,7 @@ author = Byrom90
 description = Slim boot sounds
 
 [Spelunkr360]
-version = 2026.12.23
+version = 2027.01.01
 author = JessePinkmanXEX
 description = Retro cable guide
 
