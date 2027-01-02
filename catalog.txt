@@ -1,0 +1,21 @@
+# PinkmanLauncher downloads, written by tools/publish.py. Do not edit: change files/ or items.txt instead.
+plugin | CoronaKeysFix | 2023.10.06 | 14 KB | Hdd1:\Plugins\CoronaKeysFix | files/60e26d1d-CoronaKeysFix.zip | Rock Band and Dance Central fix for Corona. Dash 17559 only  by InvoxiPlayGames | 14094 | 60e26d1d
+plugin | HID Driver | 2026.04.05 | 21 KB | Hdd1:\Plugins\HID Driver | files/a88f6f4d-HID_Driver.zip | Use other USB controllers. Add it in DashLaunch  by EinTim23 | 21615 | a88f6f4d
+plugin | JRPC2 | 2014.05.23 | 67 KB | Hdd1:\Plugins\JRPC2 | files/d5091b86-JRPC2.zip | PC tool link, needs xbdm. Add it in DashLaunch  by Xx jAmes t xX | 68914 | d5091b86
+plugin | RB3Enhanced | 0.7 | 221 KB | Hdd1: | files/43993426-RB3Enhanced.zip | Rock Band 3 mod. RGH and JTAG only. Add RB3ELoader in DashLaunch  by RBEnhanced | 225987 | 43993426
+plugin | UsbdSecPatch | 2023.10.28 | 14 KB | Hdd1:\Plugins\UsbdSecPatch | files/7910ef16-UsbdSecPatch.zip | Third-party and custom controllers. Add it in DashLaunch  by InvoxiPlayGames | 14082 | 7910ef16
+plugin | xbdm | 1.0.1 | 48 KB | Hdd1:\Plugins\xbdm | files/e783e7a5-xbdm.zip | Lets PC tools connect to the console. Add it in DashLaunch  by Nathan LeRoux and Rovyn | 49429 | e783e7a5
+plugin | xbGuard | 2026.06.08 | 53 KB | Hdd1:\Plugins\xbGuard | files/e988858e-xbGuard.zip | Stealth service, xbguard.live. Add it in DashLaunch  by xbGuard | 54705 | e988858e
+plugin | XDRPC | 2015.12.10 | 70 KB | Hdd1:\Plugins\XDRPC | files/07e24915-XDRPC.zip | JRPC2 built in, use only one. Needs xbdm first  by Xx jAmes t xX | 71287 | 07e24915
+app | Aurora | 2021.11.10 | 20.8 MB | Hdd1:\Apps\Aurora | files/c8c03214-Aurora.zip | Dashboard  by Team Phoenix | 21762293 | c8c03214
+app | DashLaunch | 2019.11.12 | 1.6 MB | Hdd1:\Apps\DashLaunch | files/4f48a9fe-DashLaunch.zip | Sets the boot dashboard and plugins  by cOz | 1656859 | 4f48a9fe
+app | Freestyle Dash 3 | 3.0.775 | 67.8 MB | Hdd1:\Apps\Freestyle Dash 3 | files/34b8e02c-Freestyle_Dash_3.zip | Dashboard  by Team FSD | 71114022 | 34b8e02c
+app | HDD Compatibility Fixer | 1.0 | 997 KB | Hdd1:\Apps\HDD Compatibility Fixer | files/5bc61313-HDD_Compatibility_Fixer.zip | WIPES the drive's OG Xbox partition and remakes it  by Team XeDev | 1021389 | 5bc61313
+app | Kitty's Stress Suite | 2026.07.16 | 8.9 MB | Hdd1:\Apps\Kittys Stress Suite | files/59281a2e-Kitty_s_Stress_Suite.zip | CPU and GPU stress test  by Kitty | 9341757 | 59281a2e
+app | Parental Control Remover | 2026.02.24 | 3.2 MB | Hdd1:\Apps\Parental Control Remover | files/698b8d6c-Parental_Control_Remover.zip | Clears a forgotten parental code | 3352446 | 698b8d6c
+app | PinkmanOGX360 Beta | 2026.12.31 | 11.0 MB | Hdd1:\Apps\PinkmanOGX360 Beta | files/a8a3010d-PinkmanOGX360_Beta.zip | OG Xbox launcher, add your own XeFu pack  by JessePinkmanXEX | 11496898 | a8a3010d
+app | Simple 360 NAND Flasher | 2014.03.03 | 1.0 MB | Hdd1:\Apps\Simple 360 NAND Flasher | files/b0effe9d-Simple_360_NAND_Flasher.zip | NAND flasher. RGH and JTAG ONLY: writing NAND bricks BadUpdate consoles  by Swizzy | 1065583 | b0effe9d
+app | SonusGUI | 1.02 | 1.4 MB | Hdd1:\Apps\SonusGUI | files/1f7585d1-SonusGUI.zip | Slim boot sounds  by Byrom90 | 1466847 | 1f7585d1
+app | Spelunkr360 | 2027.01.01 | 4.8 MB | Hdd1:\Apps\Spelunkr360 | files/dc8905f6-Spelunkr360.zip | Retro cable guide  by JessePinkmanXEX | 4983593 | dc8905f6
+app | XBounce | 1.0.5 | 1.7 MB | Hdd1:\Apps\XBounce | files/10651c03-XBounce.zip | Bouncing logo and MP3 player | 1778731 | 10651c03
+app | XeXMenu | 1.2 | 203.4 MB | Hdd1:\Content\0000000000000000\C0DE9999\00080000 | release/live-files/ae2eefb7-XeXMenu.zip | File manager, shows on the dashboard  by Team XeDev | 213246082 | ae2eefb7
